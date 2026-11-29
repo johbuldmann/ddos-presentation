@@ -242,6 +242,23 @@
     .gal-zoom .gal-img { max-height: 100%; cursor: zoom-out; }
     .gal-zoom .gal-cap { display: none; }
 
+
+    .quiz-stage {
+      position: absolute; inset: 0; bottom: 76px; padding: 40px 48px 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 26px;
+    }
+    .quiz-count { font-family: 'JetBrains Mono', monospace; font-size: 16px; color: #38bdf8; }
+    .quiz-q { font-size: clamp(1.9rem, 2.6vw, 2.8rem); font-weight: 600; line-height: 1.25; color: #f1f5f9; }
+    .quiz-thumbs { font-size: 2.2rem; color: #64748b; }
+    .quiz-thumbs.hidden { display: none; }
+    .quiz-answer { display: none; flex-direction: column; gap: 10px; }
+    .quiz-answer.shown { display: flex; animation: quiz-pop 0.35s ease-out; }
+    .quiz-verdict { font-family: 'JetBrains Mono', monospace; font-size: 2.4rem; font-weight: 600; }
+    .quiz-verdict.is-true { color: #34d399; }
+    .quiz-verdict.is-false { color: #fb7185; }
+    .quiz-why { font-size: clamp(1.1rem, 1.4vw, 1.45rem); color: #cbd5e1; line-height: 1.4; }
+    @keyframes quiz-pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
     .app-footer {
       height: 96px;
       padding: 0 32px;
@@ -1396,6 +1413,103 @@
       </script>
     </section>
 
+    <!-- ==================== SLIDE 13: Wrap-up quiz ==================== -->
+    <section class="slide-view grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch" data-slide="quiz">
+      <div class="lg:col-span-5 slide-col-left">
+        <div>
+          <p class="slide-kicker">13 &middot; Wrap-up</p>
+          <h2 class="slide-h2">True or False?</h2>
+        </div>
+
+        <div class="bullet-list">
+          <div class="bullet-item">
+            <span class="bullet-dot"></span>
+            <div><span class="k-tag">Many Devices:</span> <span class="k-val">Botnets of hacked cameras, routers &amp; TVs</span></div>
+          </div>
+          <div class="bullet-item">
+            <span class="bullet-dot"></span>
+            <div><span class="k-tag">Bigger Traffic:</span> <span class="k-val">Amplification multiplies every request</span></div>
+          </div>
+          <div class="bullet-item">
+            <span class="bullet-dot"></span>
+            <div><span class="k-tag">Weakest Layer:</span> <span class="k-val">Internet line, connections or the app (L3 / L4 / L7)</span></div>
+          </div>
+          <div class="bullet-item">
+            <span class="bullet-dot"></span>
+            <div><span class="k-tag">The Goal:</span> <span class="k-val">Offline, not stolen data</span></div>
+          </div>
+        </div>
+
+        <div class="stat-panel grid-cols-3">
+          <div>
+            <span class="stat-label">True</span>
+            <span class="stat-val k-ok">&#128077; Thumbs up</span>
+          </div>
+          <div>
+            <span class="stat-label">False</span>
+            <span class="stat-val k-alert">&#128078; Thumbs down</span>
+          </div>
+          <div>
+            <span class="stat-label">Statements</span>
+            <span class="stat-val k-val">6</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 flex flex-col h-full min-h-0">
+        <div class="canvas-wrap quiz-wrap" id="quiz-wrap">
+          <div class="quiz-stage">
+            <span id="quiz-count" class="quiz-count"></span>
+            <p id="quiz-q" class="quiz-q"></p>
+            <div class="quiz-thumbs" id="quiz-thumbs">&#128077; or &#128078; ?</div>
+            <div class="quiz-answer" id="quiz-answer">
+              <span id="quiz-verdict" class="quiz-verdict"></span>
+              <span id="quiz-why" class="quiz-why"></span>
+            </div>
+          </div>
+          <div class="canvas-bar">
+            <button type="button" class="subtle-chip" id="quiz-prev">&larr; Back</button>
+            <button type="button" class="subtle-chip chip-action" id="quiz-show">Show answer</button>
+            <button type="button" class="subtle-chip" id="quiz-next">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          var Q = [
+            ['A DDoS attack steals your data.', false, 'Usually nothing is stolen. The goal is to take the service offline.'],
+            ['Your smart TV could be part of a botnet.', true, 'Hacked cameras, routers and TVs are the typical bots, like in Mirai.'],
+            ['With amplification, a tiny request can create a huge reply.', true, 'Up to 50x with DNS, 550x with NTP and 10,000x with Memcached.'],
+            ['Rapid Reset needs a full internet line to work.', false, 'It is a Layer 7 attack: the line is free, but the app crashes.'],
+            ['You must be an expert hacker to start a DDoS attack.', false, 'Point-and-click tools like LOIC and DDoS-for-hire sites make it easy.'],
+            ['Mirai began as a weapon against rival Minecraft servers.', true, 'The three young creators wanted to knock out competing game servers.']
+          ];
+          var sec = document.getElementById('quiz-wrap').closest('.slide-view');
+          var i = 0;
+          var ans = document.getElementById('quiz-answer');
+          var thumbs = document.getElementById('quiz-thumbs');
+          var showBtn = document.getElementById('quiz-show');
+          function render() {
+            var q = Q[i];
+            document.getElementById('quiz-count').textContent = 'Statement ' + (i + 1) + ' / ' + Q.length;
+            document.getElementById('quiz-q').textContent = '“' + q[0] + '”';
+            var v = document.getElementById('quiz-verdict');
+            v.innerHTML = q[1] ? '&#128077; TRUE' : '&#128078; FALSE';
+            v.className = 'quiz-verdict ' + (q[1] ? 'is-true' : 'is-false');
+            document.getElementById('quiz-why').textContent = q[2];
+            ans.classList.remove('shown'); thumbs.classList.remove('hidden');
+            showBtn.style.display = '';
+          }
+          showBtn.addEventListener('click', function () { ans.classList.add('shown'); thumbs.classList.add('hidden'); showBtn.style.display = 'none'; });
+          document.getElementById('quiz-next').addEventListener('click', function () { if (i < Q.length - 1) { i++; render(); } });
+          document.getElementById('quiz-prev').addEventListener('click', function () { if (i > 0) { i--; render(); } });
+          sec.addEventListener('slideenter', function () { i = 0; render(); });
+          render();
+        })();
+      </script>
+    </section>
+
+
 
   </main>
 
@@ -1405,7 +1519,7 @@
     <button type="button" id="fs-btn" class="nav-btn touch-btn fs-btn">&#x26F6; Fullscreen</button>
     <div class="flex items-center gap-3">
       <button type="button" id="nav-prev" class="nav-btn touch-btn">&larr; Prev</button>
-      <span class="tabular-nums text-[18px] text-slate-200 font-medium px-4"><span id="slide-idx">00</span> / 12</span>
+      <span class="tabular-nums text-[18px] text-slate-200 font-medium px-4"><span id="slide-idx">00</span> / 13</span>
       <button type="button" id="nav-next" class="nav-btn touch-btn touch-next">Next &rarr;</button>
     </div>
     <div id="dock-dots" class="hidden md:flex items-center gap-1.5 dock-fixed"></div>
@@ -1444,7 +1558,8 @@
         { num: '09', topic: '09. Compound Attacks' },
         { num: '10', topic: '10. Toolbox' },
         { num: '11', topic: '11. Record Scale' },
-        { num: '12', topic: '12. In the News' }
+        { num: '12', topic: '12. In the News' },
+        { num: '13', topic: '13. Wrap-up Quiz' }
       ];
 
       const slides = Array.from(document.querySelectorAll('.slide-view'));
