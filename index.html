@@ -225,6 +225,23 @@
     @keyframes game-pulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.35); } }
     @keyframes game-shake { 0% { transform: translate(-50%, -50%); } 25% { transform: translate(calc(-50% - 3px), -50%); } 75% { transform: translate(calc(-50% + 3px), -50%); } }
 
+
+    .gal-stage {
+      position: absolute; inset: 0; bottom: 76px; padding: 28px 32px 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    }
+    .gal-img {
+      max-width: 100%; max-height: 70%; object-fit: contain; cursor: zoom-in;
+      border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+    }
+    .gal-cap { align-self: stretch; display: flex; flex-direction: column; gap: 6px; max-width: 900px; margin: 0 auto; }
+    .gal-title { font-size: clamp(1.1rem, 1.35vw, 1.4rem); font-weight: 600; color: #f1f5f9; }
+    .gal-text { font-size: clamp(1rem, 1.15vw, 1.2rem); color: #cbd5e1; line-height: 1.4; }
+    .gal-src { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #64748b; }
+    .gal-zoom .gal-img { max-height: 100%; cursor: zoom-out; }
+    .gal-zoom .gal-cap { display: none; }
+
     .app-footer {
       height: 96px;
       padding: 0 32px;
@@ -1150,11 +1167,99 @@
       </div>
     </section>
 
+    <!-- ==================== SLIDE: Attack Tools ==================== -->
+    <section class="slide-view grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch" data-slide="tools">
+      <div class="lg:col-span-5 slide-col-left">
+        <div>
+          <p class="slide-kicker">10 &middot; Toolbox</p>
+          <h2 class="slide-h2">Attack Tools</h2>
+        </div>
+
+        <div class="bullet-list">
+          <div class="bullet-item">
+            <span class="bullet-dot"></span>
+            <div><span class="k-tag">Point &amp; Click:</span> <span class="k-val">Type in a target, press &ldquo;Fire&rdquo;. No skills needed</span></div>
+          </div>
+          <div class="bullet-item">
+            <span class="bullet-dot"></span>
+            <div><span class="k-tag">Anonymous Bundle:</span> <span class="k-val">20 free DDoS tools in one zip file (2016)</span></div>
+          </div>
+          <div class="bullet-item">
+            <span class="bullet-dot"></span>
+            <div><span class="k-tag">LOIC:</span> <span class="k-val">The most famous tool, used in &ldquo;Operation Payback&rdquo; (2010)</span></div>
+          </div>
+          <div class="bullet-item">
+            <span class="bullet-dot"></span>
+            <div><span class="k-tag">Big Mistake:</span> <span class="k-val">LOIC shows your real IP address, so users got caught</span></div>
+          </div>
+        </div>
+
+        <div class="stat-panel grid-cols-3">
+          <div>
+            <span class="stat-label">Tools in bundle</span>
+            <span class="stat-val k-tag">20</span>
+          </div>
+          <div>
+            <span class="stat-label">Based on LOIC</span>
+            <span class="stat-val k-val">5 of 20</span>
+          </div>
+          <div>
+            <span class="stat-label">Skill needed</span>
+            <span class="stat-val k-alert">None</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 flex flex-col h-full min-h-0">
+        <div class="canvas-wrap gal-wrap">
+          <div class="gal-stage">
+            <img class="gal-img" alt="" />
+            <div class="gal-cap">
+              <span class="gal-title"></span>
+              <span class="gal-text"></span>
+              <span class="gal-src"></span>
+            </div>
+          </div>
+          <div class="canvas-bar">
+            <button type="button" class="subtle-chip gal-chip" data-i="0">LOIC</button>
+            <button type="button" class="subtle-chip gal-chip" data-i="1">NewLOIC</button>
+            <button type="button" class="subtle-chip gal-chip" data-i="2">LOIC-SD</button>
+            <button type="button" class="subtle-chip gal-chip" data-i="3">Pringle</button>
+            <button type="button" class="subtle-chip gal-chip" data-i="4">UnKnown DoSer</button>
+            <button type="button" class="subtle-chip gal-chip" data-i="5">All at once</button>
+            <button type="button" class="subtle-chip gal-chip" data-i="6">Compared</button>
+          </div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          var G = [{"chip": "LOIC", "img": "img/tool_loic.jpg", "title": "LOIC (Low Orbit Ion Cannon)", "text": "TCP, UDP and HTTP floods (Layer 4 + 7). Pick a target, method and threads, then click the big button.", "src": "Screenshot: LOIC"}, {"chip": "NewLOIC", "img": "img/tool_newloic.jpg", "title": "NewLOIC (Anonymous Edition)", "text": "Same LOIC, new design. A quarter of the 2016 bundle are LOIC copies.", "src": "Source: F5 DevCentral, \"Anonymous DDoS Tools 2016\""}, {"chip": "LOIC-SD", "img": "img/tool_loic_sd.jpg", "title": "LOIC-SD", "text": "Translated into Portuguese by the Brazilian hacker group \u201cScript Defenders\u201d.", "src": "Source: F5 DevCentral, \"Anonymous DDoS Tools 2016\""}, {"chip": "Pringle", "img": "img/tool_pringle.jpg", "title": "Pringle DDoS", "text": "A simple ICMP (ping) flooder: Layer 3. The Anonymous slogan comes included.", "src": "Source: F5 DevCentral, \"Anonymous DDoS Tools 2016\""}, {"chip": "UnKnown DoSer", "img": "img/tool_unknown_doser.jpg", "title": "UnKnown DoSer", "text": "HTTP flood with random URLs and user agents: Layer 7. Harder to block with fixed rules.", "src": "Source: F5 DevCentral, \"Anonymous DDoS Tools 2016\""}, {"chip": "All at once", "img": "img/tool_many.jpg", "title": "Many tools at once", "text": "Screenshot from the Anonymous video (2016): several tools attack in parallel.", "src": "Source: F5 DevCentral, \"Anonymous DDoS Tools 2016\""}, {"chip": "Compared", "img": "img/tool_table.jpg", "title": "All 20 tools compared", "text": "Most tools do the same: HTTP, TCP and UDP floods. Only one \u201clow and slow\u201d tool: Slowloris.", "src": "Source: F5 DevCentral, \"Anonymous DDoS Tools 2016\""}];
+          var sec = document.currentScript.closest('.slide-view');
+          var stage = sec.querySelector('.gal-stage');
+          var img = sec.querySelector('.gal-img');
+          var chips = sec.querySelectorAll('.gal-chip');
+          function show(i) {
+            var g = G[i];
+            img.src = g.img; img.alt = g.title;
+            sec.querySelector('.gal-title').textContent = g.title;
+            sec.querySelector('.gal-text').textContent = g.text;
+            sec.querySelector('.gal-src').textContent = g.src;
+            stage.classList.remove('gal-zoom');
+            chips.forEach(function (c) { c.classList.toggle('active', +c.dataset.i === i); });
+          }
+          chips.forEach(function (c) { c.addEventListener('click', function () { show(+c.dataset.i); }); });
+          img.addEventListener('click', function () { stage.classList.toggle('gal-zoom'); });
+          sec.addEventListener('slideenter', function () { show(0); });
+          show(0);
+        })();
+      </script>
+    </section>
+
     <!-- ==================== SLIDE 08: Record Scale ==================== -->
     <section class="slide-view grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch" data-slide="8">
       <div class="lg:col-span-5 slide-col-left">
         <div>
-          <p class="slide-kicker">10 &middot; Record scale</p>
+          <p class="slide-kicker">11 &middot; Record scale</p>
           <h2 class="slide-h2">Biggest Attacks <span class="whitespace-nowrap">(2016 - 2026)</span></h2>
         </div>
 
@@ -1206,6 +1311,92 @@
       </div>
     </section>
 
+    <!-- ==================== SLIDE: In the News ==================== -->
+    <section class="slide-view grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch" data-slide="news">
+      <div class="lg:col-span-5 slide-col-left">
+        <div>
+          <p class="slide-kicker">12 &middot; Real world</p>
+          <h2 class="slide-h2">In the News</h2>
+        </div>
+
+        <div class="bullet-list">
+          <div class="bullet-item">
+            <span class="bullet-dot"></span>
+            <div><span class="k-tag">2016 Mirai:</span> <span class="k-val">Twitter, Netflix, Spotify &amp; Reddit unreachable for hours</span></div>
+          </div>
+          <div class="bullet-item">
+            <span class="bullet-dot"></span>
+            <div><span class="k-tag">2016 Liberia:</span> <span class="k-val">Mirai hits the internet of a whole country</span></div>
+          </div>
+          <div class="bullet-item">
+            <span class="bullet-dot"></span>
+            <div><span class="k-tag">2017 Court:</span> <span class="k-val">Three young men plead guilty. Mirai began as a weapon against rival Minecraft servers</span></div>
+          </div>
+          <div class="bullet-item">
+            <span class="bullet-dot"></span>
+            <div><span class="k-tag">2018 GitHub:</span> <span class="k-val">1.35 Tbps, but back online after about 10 minutes</span></div>
+          </div>
+        </div>
+
+        <div class="stat-panel grid-cols-3">
+          <div>
+            <span class="stat-label">Mirai devices</span>
+            <span class="stat-val k-alert">300,000+</span>
+          </div>
+          <div>
+            <span class="stat-label">Verdict</span>
+            <span class="stat-val k-val">Guilty (2017)</span>
+          </div>
+          <div>
+            <span class="stat-label">GitHub offline</span>
+            <span class="stat-val k-tag">~10 min</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 flex flex-col h-full min-h-0">
+        <div class="canvas-wrap gal-wrap">
+          <div class="gal-stage">
+            <img class="gal-img" alt="" />
+            <div class="gal-cap">
+              <span class="gal-title"></span>
+              <span class="gal-text"></span>
+              <span class="gal-src"></span>
+            </div>
+          </div>
+          <div class="canvas-bar">
+            <button type="button" class="subtle-chip gal-chip" data-i="0">WSJ 2017</button>
+            <button type="button" class="subtle-chip gal-chip" data-i="1">Lima Charlie 2017</button>
+            <button type="button" class="subtle-chip gal-chip" data-i="2">Mirai 2016</button>
+            <button type="button" class="subtle-chip gal-chip" data-i="3">GitHub 2018</button>
+          </div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          var G = [{"chip": "WSJ 2017", "img": "img/news_wsj_mirai_2017.jpg", "title": "\u201cThree Men Admit to Running Mirai Botnet Responsible for 2016 Web Crash\u201d", "text": "The Mirai botnet used more than 300,000 hacked Wi-Fi routers and other devices.", "src": "The Wall Street Journal, Dec 13, 2017"}, {"chip": "Lima Charlie 2017", "img": "img/news_limacharlie_mirai_2017.jpg", "title": "\u201c2016 Mirai Botnet hackers plead guilty\u201d", "text": "The map shows bots all over the world attacking one target.", "src": "Lima Charlie News, Dec 16, 2017"}, {"chip": "Mirai 2016", "img": "img/news_mirai_country_2016.jpg", "title": "\u201cSomeone is Using Mirai Botnet to Shut Down Internet for an Entire Country\u201d", "text": "In November 2016, Mirai attacked the internet connection of Liberia.", "src": "Online news report, Nov 4, 2016"}, {"chip": "GitHub 2018", "img": "img/news_github_2018.jpg", "title": "\u201cGitHub hit with record 1.35-Tbps denial of service attack\u201d", "text": "Memcached amplification. Experts predicted \u201cmany more, potentially larger attacks\u201d.", "src": "Patrick Howell O'Neill, Mar 1, 2018"}];
+          var sec = document.currentScript.closest('.slide-view');
+          var stage = sec.querySelector('.gal-stage');
+          var img = sec.querySelector('.gal-img');
+          var chips = sec.querySelectorAll('.gal-chip');
+          function show(i) {
+            var g = G[i];
+            img.src = g.img; img.alt = g.title;
+            sec.querySelector('.gal-title').textContent = g.title;
+            sec.querySelector('.gal-text').textContent = g.text;
+            sec.querySelector('.gal-src').textContent = g.src;
+            stage.classList.remove('gal-zoom');
+            chips.forEach(function (c) { c.classList.toggle('active', +c.dataset.i === i); });
+          }
+          chips.forEach(function (c) { c.addEventListener('click', function () { show(+c.dataset.i); }); });
+          img.addEventListener('click', function () { stage.classList.toggle('gal-zoom'); });
+          sec.addEventListener('slideenter', function () { show(0); });
+          show(0);
+        })();
+      </script>
+    </section>
+
+
   </main>
 
   <!-- Bottom Bar (touch navigation for smartboard) -->
@@ -1214,7 +1405,7 @@
     <button type="button" id="fs-btn" class="nav-btn touch-btn fs-btn">&#x26F6; Fullscreen</button>
     <div class="flex items-center gap-3">
       <button type="button" id="nav-prev" class="nav-btn touch-btn">&larr; Prev</button>
-      <span class="tabular-nums text-[18px] text-slate-200 font-medium px-4"><span id="slide-idx">00</span> / 10</span>
+      <span class="tabular-nums text-[18px] text-slate-200 font-medium px-4"><span id="slide-idx">00</span> / 12</span>
       <button type="button" id="nav-next" class="nav-btn touch-btn touch-next">Next &rarr;</button>
     </div>
     <div id="dock-dots" class="hidden md:flex items-center gap-1.5 dock-fixed"></div>
@@ -1251,7 +1442,9 @@
         { num: '07', topic: '07. Protocol State' },
         { num: '08', topic: '08. Application Layer' },
         { num: '09', topic: '09. Compound Attacks' },
-        { num: '10', topic: '10. Record Scale' }
+        { num: '10', topic: '10. Toolbox' },
+        { num: '11', topic: '11. Record Scale' },
+        { num: '12', topic: '12. In the News' }
       ];
 
       const slides = Array.from(document.querySelectorAll('.slide-view'));
