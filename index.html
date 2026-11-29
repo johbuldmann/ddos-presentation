@@ -243,6 +243,8 @@
       user-select: none;
     }
     .touch-btn:active { background: #1f2636; }
+    .fs-btn { min-width: 0; font-size: 18px; }
+    .dock-fixed { min-width: 180px; justify-content: flex-end; }
     .touch-next { color: #38bdf8; border-color: rgba(56, 189, 248, 0.4); }
 
     .nav-btn {
@@ -421,9 +423,9 @@
       background: #161b26;
       color: #94a3b8;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 13.5px;
+      font-size: 17px;
       font-weight: 500;
-      padding: 8px 14px;
+      padding: 11px 18px;
       border-radius: 6px;
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
       cursor: pointer;
@@ -762,11 +764,11 @@
             </div>
           </div>
           <div class="canvas-bar">
+            <button type="button" class="subtle-chip chip-action" id="why-reveal">Reveal all</button>
             <button type="button" class="subtle-chip why-chip" data-why="ransom">Ransom</button>
             <button type="button" class="subtle-chip why-chip" data-why="revenge">Revenge</button>
             <button type="button" class="subtle-chip why-chip" data-why="protest">Protest</button>
             <button type="button" class="subtle-chip why-chip" data-why="smoke">Smokescreen</button>
-            <button type="button" class="subtle-chip chip-action" id="why-reveal">Reveal all</button>
           </div>
         </div>
       </div>
@@ -797,6 +799,13 @@
             var all = Array.prototype.every.call(items, function (it) { return it.classList.contains('revealed'); });
             stats.classList.toggle('revealed', all);
           }
+          var revealBtn = document.getElementById('why-reveal');
+          function setRevealed(on) {
+            items.forEach(function (it) { it.classList.toggle('revealed', on); });
+            stats.classList.toggle('revealed', on);
+            revealBtn.style.display = on ? 'none' : '';
+            chips.forEach(function (c) { c.style.display = on ? '' : 'none'; });
+          }
           function show(k) {
             var d = D[k];
             document.getElementById('why-from').textContent = d[0];
@@ -805,19 +814,13 @@
             document.getElementById('why-victims').innerHTML = d[3];
             meta.style.visibility = d[3] ? 'visible' : 'hidden';
             chips.forEach(function (c) { c.classList.toggle('active', c.dataset.why === k); });
-            items.forEach(function (it) { if (it.dataset.why === k) it.classList.add('revealed'); });
-            checkAll();
           }
           function reset() {
-            items.forEach(function (it) { it.classList.remove('revealed'); });
-            stats.classList.remove('revealed');
+            setRevealed(false);
             show('start');
           }
           chips.forEach(function (c) { c.addEventListener('click', function () { show(c.dataset.why); }); });
-          document.getElementById('why-reveal').addEventListener('click', function () {
-            items.forEach(function (it) { it.classList.add('revealed'); });
-            checkAll();
-          });
+          revealBtn.addEventListener('click', function () { setRevealed(true); });
           section.addEventListener('slideenter', reset);
           reset();
         })();
@@ -1207,14 +1210,30 @@
 
   <!-- Bottom Bar (touch navigation for smartboard) -->
   <footer class="app-footer w-full flex items-center justify-between shrink-0 z-10">
-    <button type="button" id="auto-indicator" class="font-mono text-[13px] text-slate-500 hover:text-slate-200 cursor-pointer transition-colors px-2 py-1 rounded" title="Toggle autonomous cycle">Loop: Off</button>
+    <button type="button" id="auto-indicator" style="display:none">Loop: Off</button>
+    <button type="button" id="fs-btn" class="nav-btn touch-btn fs-btn">&#x26F6; Fullscreen</button>
     <div class="flex items-center gap-3">
       <button type="button" id="nav-prev" class="nav-btn touch-btn">&larr; Prev</button>
       <span class="tabular-nums text-[18px] text-slate-200 font-medium px-4"><span id="slide-idx">00</span> / 10</span>
       <button type="button" id="nav-next" class="nav-btn touch-btn touch-next">Next &rarr;</button>
     </div>
-    <div id="dock-dots" class="hidden md:flex items-center gap-1.5"></div>
+    <div id="dock-dots" class="hidden md:flex items-center gap-1.5 dock-fixed"></div>
   </footer>
+  <script>
+    (function () {
+      var b = document.getElementById('fs-btn');
+      var root = document.documentElement;
+      function isFs() { return document.fullscreenElement || document.webkitFullscreenElement; }
+      function label() { b.innerHTML = isFs() ? '&#x2715; Exit fullscreen' : '&#x26F6; Fullscreen'; }
+      b.addEventListener('click', function () {
+        if (isFs()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+        else { var r = root.requestFullscreen || root.webkitRequestFullscreen; if (r) { var p = r.call(root); if (p && p.catch) p.catch(function () {}); } }
+      });
+      document.addEventListener('fullscreenchange', label);
+      document.addEventListener('webkitfullscreenchange', label);
+      if (!(root.requestFullscreen || root.webkitRequestFullscreen)) b.style.display = 'none';
+    })();
+  </script>
 
 
   <script>
