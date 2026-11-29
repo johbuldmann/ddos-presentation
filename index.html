@@ -179,6 +179,52 @@
     .why-dim { color: #64748b; font-family: 'JetBrains Mono', monospace; font-size: 0.75em; }
     .why-victims { display: block; font-size: clamp(1.05rem, 1.22vw, 1.25rem); color: #cbd5e1; }
 
+
+    .layer-badge {
+      display: inline-block; margin-left: 10px; padding: 2px 10px; border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.08);
+      color: #7dd3fc; font-size: 13px; vertical-align: 1px;
+    }
+    .why-blur { filter: blur(9px); opacity: 0.55; transition: filter 0.5s ease, opacity 0.5s ease; user-select: none; }
+    .why-blur.revealed { filter: none; opacity: 1; user-select: auto; }
+
+    .game-stage { position: absolute; inset: 0; bottom: 64px; }
+    .game-server {
+      position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
+      width: 150px; height: 150px; border-radius: 50%;
+      background: #141926; border: 3px solid #10b981;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      transition: border-color 0.3s ease;
+    }
+    .game-server-title { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 20px; color: #f1f5f9; }
+    .game-server-sub { font-size: 14px; color: #94a3b8; }
+    .game-reply {
+      position: absolute; left: 50%; top: calc(46% + 92px); transform: translateX(-50%);
+      font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #34d399; text-align: center; white-space: nowrap;
+    }
+    .game-reply span { font-size: 14px; color: #94a3b8; }
+    .game-bot {
+      position: absolute; transform: translate(-50%, -50%);
+      width: 18px; height: 18px; border-radius: 50%; background: #334155;
+      transition: background-color 0.3s ease;
+    }
+    .game-q {
+      position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
+      font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; white-space: nowrap;
+      padding: 2px 7px; border-radius: 6px; background: #1e2534; color: #f1f5f9; opacity: 0;
+    }
+    .game-bot.asker { background: #38bdf8; }
+    .game-bot.asker .game-q { opacity: 1; background: #0c4a6e; }
+    [data-state="attack"] .game-bot, [data-state="customer"] .game-bot { background: #f43f5e; animation: game-pulse 0.8s ease-in-out infinite; }
+    [data-state="attack"] .game-q, [data-state="customer"] .game-q { opacity: 1; background: #4c0519; }
+    [data-state="customer"] .game-bot.customer { background: #facc15; animation: none; }
+    [data-state="customer"] .game-bot.customer .game-q { background: #713f12; color: #fef08a; z-index: 2; }
+    [data-state="attack"] .game-server, [data-state="customer"] .game-server { border-color: #f43f5e; animation: game-shake 0.25s linear infinite; }
+    [data-state="attack"] .game-reply, [data-state="customer"] .game-reply { color: #fb7185; }
+    [data-state="stop"] .game-reply { color: #f1f5f9; font-size: 26px; }
+    @keyframes game-pulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.35); } }
+    @keyframes game-shake { 0% { transform: translate(-50%, -50%); } 25% { transform: translate(calc(-50% - 3px), -50%); } 75% { transform: translate(calc(-50% + 3px), -50%); } }
+
     .app-footer {
       height: 96px;
       padding: 0 32px;
@@ -529,15 +575,15 @@
         <div class="stat-panel grid-cols-3">
           <div>
             <span class="stat-label">Incoming traffic</span>
-            <span id="s1-stat-rate" class="stat-val k-tag">1.2 Gbps</span>
+            <span id="s1-stat-rate" class="stat-val k-val">0 Gbps</span>
           </div>
           <div>
             <span class="stat-label">Attackers</span>
-            <span id="s1-stat-hosts" class="stat-val k-val">1 Host</span>
+            <span id="s1-stat-hosts" class="stat-val k-val">&ndash;</span>
           </div>
           <div>
             <span class="stat-label">Server load</span>
-            <span id="s1-stat-load" class="stat-val k-ok">22% Normal</span>
+            <span id="s1-stat-load" class="stat-val k-ok">5% Idle</span>
           </div>
         </div>
       </div>
@@ -546,41 +592,145 @@
         <div class="canvas-wrap">
           <canvas id="canvas-s1"></canvas>
           <div class="canvas-bar">
-            <button type="button" id="s1-btn-dos" class="subtle-chip active">Single DoS</button>
+            <button type="button" id="s1-btn-dos" class="subtle-chip">Single DoS</button>
             <button type="button" id="s1-btn-ddos" class="subtle-chip">Swarm DDoS</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 02: Why attack? (Motives) ==================== -->
-    <section class="slide-view grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch" data-slide="why">
+    <!-- ==================== SLIDE 02: Live game "Human DDoS" ==================== -->
+    <section class="slide-view grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch" data-slide="game">
       <div class="lg:col-span-5 slide-col-left">
         <div>
-          <p class="slide-kicker">02 &middot; Motives</p>
-          <h2 class="slide-h2">Why Attack?</h2>
+          <p class="slide-kicker">02 &middot; Live game</p>
+          <h2 class="slide-h2">Human DDoS</h2>
         </div>
 
         <div class="bullet-list">
           <div class="bullet-item">
             <span class="bullet-dot"></span>
-            <div><span class="k-tag">Ransom:</span> <span class="k-val">"Pay us, or your website goes down"</span></div>
+            <div><span class="k-tag">The Server:</span> <span class="k-val">Answers every question, one at a time</span></div>
           </div>
           <div class="bullet-item">
+            <span class="bullet-dot"></span>
+            <div><span class="k-tag">1 &middot; Normal:</span> <span class="k-val">One person asks: "What is 7 &times; 8?"</span></div>
+          </div>
+          <div class="bullet-item">
+            <span class="bullet-dot"></span>
+            <div><span class="k-tag">2 &middot; Attack!</span> <span class="k-val">Everyone asks at the same time. Don't stop!</span></div>
+          </div>
+          <div class="bullet-item">
+            <span class="bullet-dot"></span>
+            <div><span class="k-tag">3 &middot; Customer:</span> <span class="k-val">A real customer asks: "What time is it?"</span></div>
+          </div>
+        </div>
+
+        <div class="stat-panel grid-cols-3">
+          <div>
+            <span class="stat-label">You are</span>
+            <span class="stat-val k-alert">The botnet</span>
+          </div>
+          <div>
+            <span class="stat-label">Start signal</span>
+            <span class="stat-val k-tag">"Attack!"</span>
+          </div>
+          <div>
+            <span class="stat-label">Stop signal</span>
+            <span class="stat-val k-val">&#9995; "Stop!"</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 flex flex-col h-full min-h-0">
+        <div class="canvas-wrap game-wrap" id="game-wrap" data-state="intro">
+          <div class="game-stage" id="game-stage">
+            <div class="game-server">
+              <span class="game-server-title">SERVER</span>
+              <span id="game-server-sub" class="game-server-sub">Ready</span>
+            </div>
+            <div id="game-reply" class="game-reply"></div>
+          </div>
+          <div class="canvas-bar">
+            <button type="button" class="subtle-chip game-chip" data-game="normal">1 &middot; Normal</button>
+            <button type="button" class="subtle-chip chip-action game-chip" data-game="attack">2 &middot; Attack!</button>
+            <button type="button" class="subtle-chip game-chip" data-game="customer">3 &middot; Customer</button>
+            <button type="button" class="subtle-chip game-chip" data-game="stop">&#9995; Stop</button>
+          </div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          var wrap = document.getElementById('game-wrap');
+          var stage = document.getElementById('game-stage');
+          var reply = document.getElementById('game-reply');
+          var sub = document.getElementById('game-server-sub');
+          var N = 22, bots = [];
+          for (var i = 0; i < N; i++) {
+            var a = (i / N) * Math.PI * 2 - Math.PI / 2;
+            var b = document.createElement('div');
+            b.className = 'game-bot';
+            b.style.left = (50 + Math.cos(a) * 40) + '%';
+            b.style.top = (46 + Math.sin(a) * 37) + '%';
+            b.style.animationDelay = (Math.random() * 0.8).toFixed(2) + 's';
+            b.innerHTML = '<span class="game-q">?</span>';
+            stage.appendChild(b);
+            bots.push(b);
+          }
+          var asker = bots[Math.round(N * 0.75)];
+          var customer = bots[Math.round(N * 0.25)];
+          var chips = wrap.querySelectorAll('.game-chip');
+          var TXT = {
+            intro: ['Ready', ''],
+            normal: ['Ready', '7 &times; 8 = 56 &#10003;'],
+            attack: ['Overloaded!', '&hellip;'],
+            customer: ['Overloaded!', 'Error 503<br><span>Please try again later</span>'],
+            stop: ['Ready', '&#9995; Stop!']
+          };
+          function set(state) {
+            wrap.dataset.state = state;
+            sub.innerHTML = TXT[state][0];
+            reply.innerHTML = TXT[state][1];
+            bots.forEach(function (b) { b.classList.remove('asker', 'customer'); b.querySelector('.game-q').textContent = '?'; });
+            if (state === 'normal') { asker.classList.add('asker'); asker.querySelector('.game-q').innerHTML = '7&times;8?'; }
+            if (state === 'customer') { customer.classList.add('customer'); customer.querySelector('.game-q').textContent = 'Time?'; }
+            chips.forEach(function (c) { c.classList.toggle('active', c.dataset.game === state); });
+          }
+          chips.forEach(function (c) { c.addEventListener('click', function () { set(c.dataset.game); }); });
+          wrap.closest('.slide-view').addEventListener('slideenter', function () { set('intro'); });
+          set('intro');
+        })();
+      </script>
+    </section>
+
+    <!-- ==================== SLIDE 03: Why attack? (Motives) ==================== -->
+    <section class="slide-view grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch" data-slide="why">
+      <div class="lg:col-span-5 slide-col-left">
+        <div>
+          <p class="slide-kicker">03 &middot; Motives</p>
+          <h2 class="slide-h2">Why Attack?</h2>
+        </div>
+
+        <div class="bullet-list">
+          <div class="bullet-item why-blur" data-why="ransom">
+            <span class="bullet-dot"></span>
+            <div><span class="k-tag">Ransom:</span> <span class="k-val">"Pay us, or your website goes down"</span></div>
+          </div>
+          <div class="bullet-item why-blur" data-why="revenge">
             <span class="bullet-dot"></span>
             <div><span class="k-tag">Revenge &amp; Fun:</span> <span class="k-val">Script kiddies knock out gamers &amp; chat rivals</span></div>
           </div>
-          <div class="bullet-item">
+          <div class="bullet-item why-blur" data-why="protest">
             <span class="bullet-dot"></span>
             <div><span class="k-tag">Protest:</span> <span class="k-val">Hacktivists take down government &amp; company sites</span></div>
           </div>
-          <div class="bullet-item">
+          <div class="bullet-item why-blur" data-why="smoke">
             <span class="bullet-dot"></span>
             <div><span class="k-tag">Smokescreen:</span> <span class="k-val">Keep IT busy while the real break-in happens</span></div>
           </div>
         </div>
 
-        <div class="stat-panel grid-cols-3">
+        <div class="stat-panel grid-cols-3 why-blur" id="why-stats">
           <div>
             <span class="stat-label">Main goal</span>
             <span class="stat-val k-tag">Offline</span>
@@ -591,37 +741,40 @@
           </div>
           <div>
             <span class="stat-label">Who pays</span>
-            <span class="stat-val k-warn" style="color:#fb7185">The victim</span>
+            <span class="stat-val k-alert">The victim</span>
           </div>
         </div>
       </div>
 
       <div class="lg:col-span-7 flex flex-col h-full min-h-0">
-        <div class="canvas-wrap why-wrap">
+        <div class="canvas-wrap why-wrap" id="why-wrap">
           <div class="why-stage">
             <div class="why-card">
               <div class="why-head">
-                <span id="why-from" class="why-from">From: unknown@protonmail</span>
-                <span id="why-subject" class="why-subject">Subject: Your online shop</span>
+                <span id="why-from" class="why-from"></span>
+                <span id="why-subject" class="why-subject"></span>
               </div>
               <p id="why-body" class="why-body"></p>
             </div>
-            <div class="why-meta">
+            <div class="why-meta" id="why-meta">
               <span class="stat-label">Typical victims</span>
               <span id="why-victims" class="why-victims"></span>
             </div>
           </div>
           <div class="canvas-bar">
-            <button type="button" class="subtle-chip why-chip active" data-why="ransom">Ransom</button>
+            <button type="button" class="subtle-chip why-chip" data-why="ransom">Ransom</button>
             <button type="button" class="subtle-chip why-chip" data-why="revenge">Revenge</button>
             <button type="button" class="subtle-chip why-chip" data-why="protest">Protest</button>
             <button type="button" class="subtle-chip why-chip" data-why="smoke">Smokescreen</button>
+            <button type="button" class="subtle-chip chip-action" id="why-reveal">Reveal all</button>
           </div>
         </div>
       </div>
       <script>
         (function () {
           var D = {
+            start: ['From: ???', 'Question for you',
+              'Why would anyone attack a website?<br><br><span class="why-dim">Nobody breaks in. Nothing is stolen. So what\'s the point?</span>', ''],
             ransom: ['From: unknown@protonmail', 'Subject: Your online shop',
               'Pay 2 Bitcoin by Friday.<br>Otherwise your shop goes offline for a week.<br><br><span class="why-dim">PS: The last 10 minutes were just a test.</span>',
               'Online shops, banks, betting sites: anyone who loses money every minute offline'],
@@ -635,26 +788,47 @@
               'All admins to the firewall, now!<br><br><span class="why-dim">Meanwhile, somewhere else:<br>copying customer_database.sql &hellip; 87%</span>',
               'Any company with valuable data']
           };
-          var chips = document.querySelectorAll('.why-chip');
+          var section = document.getElementById('why-wrap').closest('.slide-view');
+          var chips = section.querySelectorAll('.why-chip');
+          var items = section.querySelectorAll('.bullet-item[data-why]');
+          var stats = document.getElementById('why-stats');
+          var meta = document.getElementById('why-meta');
+          function checkAll() {
+            var all = Array.prototype.every.call(items, function (it) { return it.classList.contains('revealed'); });
+            stats.classList.toggle('revealed', all);
+          }
           function show(k) {
             var d = D[k];
             document.getElementById('why-from').textContent = d[0];
             document.getElementById('why-subject').textContent = d[1];
             document.getElementById('why-body').innerHTML = d[2];
             document.getElementById('why-victims').innerHTML = d[3];
+            meta.style.visibility = d[3] ? 'visible' : 'hidden';
             chips.forEach(function (c) { c.classList.toggle('active', c.dataset.why === k); });
+            items.forEach(function (it) { if (it.dataset.why === k) it.classList.add('revealed'); });
+            checkAll();
+          }
+          function reset() {
+            items.forEach(function (it) { it.classList.remove('revealed'); });
+            stats.classList.remove('revealed');
+            show('start');
           }
           chips.forEach(function (c) { c.addEventListener('click', function () { show(c.dataset.why); }); });
-          show('ransom');
+          document.getElementById('why-reveal').addEventListener('click', function () {
+            items.forEach(function (it) { it.classList.add('revealed'); });
+            checkAll();
+          });
+          section.addEventListener('slideenter', reset);
+          reset();
         })();
       </script>
     </section>
 
-    <!-- ==================== SLIDE 03: Botnets & C2 ==================== -->
+    <!-- ==================== SLIDE 04: Botnets & C2 ==================== -->
     <section class="slide-view grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch" data-slide="2">
       <div class="lg:col-span-5 slide-col-left">
         <div>
-          <p class="slide-kicker">03 &middot; Infrastructure</p>
+          <p class="slide-kicker">04 &middot; Infrastructure</p>
           <h2 class="slide-h2">Botnets &amp; Remote Control</h2>
         </div>
 
@@ -709,7 +883,7 @@
     <section class="slide-view grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch" data-slide="3">
       <div class="lg:col-span-5 slide-col-left">
         <div>
-          <p class="slide-kicker">04 &middot; Target layers</p>
+          <p class="slide-kicker">05 &middot; Target layers</p>
           <h2 class="slide-h2">OSI Attack Layers</h2>
         </div>
 
@@ -760,7 +934,7 @@
     <section class="slide-view grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch" data-slide="4">
       <div class="lg:col-span-5 slide-col-left">
         <div>
-          <p class="slide-kicker">05 &middot; Multipliers</p>
+          <p class="slide-kicker">06 &middot; Multipliers <span class="layer-badge">OSI Layer 3 / 4</span></p>
           <h2 class="slide-h2">Amplification Attacks</h2>
         </div>
 
@@ -815,7 +989,7 @@
     <section class="slide-view grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch" data-slide="5">
       <div class="lg:col-span-5 slide-col-left">
         <div>
-          <p class="slide-kicker">06 &middot; Protocol state</p>
+          <p class="slide-kicker">07 &middot; Protocol state <span class="layer-badge">OSI Layer 4</span></p>
           <h2 class="slide-h2">SYN Floods &amp; Carpet Bombing</h2>
         </div>
 
@@ -866,7 +1040,7 @@
     <section class="slide-view grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch" data-slide="6">
       <div class="lg:col-span-5 slide-col-left">
         <div>
-          <p class="slide-kicker">07 &middot; Application layer</p>
+          <p class="slide-kicker">08 &middot; Application layer <span class="layer-badge">OSI Layer 7</span></p>
           <h2 class="slide-h2">Slowloris &amp; Rapid Reset</h2>
         </div>
 
@@ -921,7 +1095,7 @@
     <section class="slide-view grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch" data-slide="7">
       <div class="lg:col-span-5 slide-col-left">
         <div>
-          <p class="slide-kicker">08 &middot; Compound attacks</p>
+          <p class="slide-kicker">09 &middot; Compound attacks <span class="layer-badge">OSI Layer 3 + 4 + 7</span></p>
           <h2 class="slide-h2">Multi-Vector &amp; Fast Bursts</h2>
         </div>
 
@@ -977,7 +1151,7 @@
     <section class="slide-view grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch" data-slide="8">
       <div class="lg:col-span-5 slide-col-left">
         <div>
-          <p class="slide-kicker">09 &middot; Record scale</p>
+          <p class="slide-kicker">10 &middot; Record scale</p>
           <h2 class="slide-h2">Biggest Attacks <span class="whitespace-nowrap">(2016 - 2026)</span></h2>
         </div>
 
@@ -1036,7 +1210,7 @@
     <button type="button" id="auto-indicator" class="font-mono text-[13px] text-slate-500 hover:text-slate-200 cursor-pointer transition-colors px-2 py-1 rounded" title="Toggle autonomous cycle">Loop: Off</button>
     <div class="flex items-center gap-3">
       <button type="button" id="nav-prev" class="nav-btn touch-btn">&larr; Prev</button>
-      <span class="tabular-nums text-[18px] text-slate-200 font-medium px-4"><span id="slide-idx">00</span> / 09</span>
+      <span class="tabular-nums text-[18px] text-slate-200 font-medium px-4"><span id="slide-idx">00</span> / 10</span>
       <button type="button" id="nav-next" class="nav-btn touch-btn touch-next">Next &rarr;</button>
     </div>
     <div id="dock-dots" class="hidden md:flex items-center gap-1.5"></div>
@@ -1050,14 +1224,15 @@
       const slideMeta = [
         { num: '00', topic: 'Introduction' },
         { num: '01', topic: '01. Basics' },
-        { num: '02', topic: '02. Motives' },
-        { num: '03', topic: '03. Infrastructure' },
-        { num: '04', topic: '04. Target Layers' },
-        { num: '05', topic: '05. Multipliers' },
-        { num: '06', topic: '06. Protocol State' },
-        { num: '07', topic: '07. Application Layer' },
-        { num: '08', topic: '08. Compound Attacks' },
-        { num: '09', topic: '09. Record Scale' }
+        { num: '02', topic: '02. Live Game' },
+        { num: '03', topic: '03. Motives' },
+        { num: '04', topic: '04. Infrastructure' },
+        { num: '05', topic: '05. Target Layers' },
+        { num: '06', topic: '06. Multipliers' },
+        { num: '07', topic: '07. Protocol State' },
+        { num: '08', topic: '08. Application Layer' },
+        { num: '09', topic: '09. Compound Attacks' },
+        { num: '10', topic: '10. Record Scale' }
       ];
 
       const slides = Array.from(document.querySelectorAll('.slide-view'));
@@ -1100,6 +1275,7 @@
         if (slideTopicEl) slideTopicEl.textContent = slideMeta[currentSlide].topic;
         progressBar.style.width = (((currentSlide + 1) / slides.length) * 100) + '%';
         updateDockDots();
+        slides[currentSlide].dispatchEvent(new Event('slideenter'));
 
         requestAnimationFrame(resizeAllCanvases);
       }
@@ -1324,8 +1500,8 @@
          ========================================================================= */
       const c1 = registerCanvas('canvas-s1');
       const s1State = {
-        mode: 'dos',
-        load: 22,
+        mode: 'idle',
+        load: 5,
         packets: [],
         autoTimer: 0,
       };
@@ -1339,7 +1515,15 @@
       function setS1Mode(m) {
         s1State.mode = m;
         s1State.packets = [];
-        if (m === 'dos') {
+        if (m === 'idle') {
+          s1BtnDos.classList.remove('active');
+          s1BtnDdos.classList.remove('active');
+          s1State.load = 5;
+          s1StatRate.textContent = '0 Gbps';
+          s1StatRate.className = 'stat-val k-val';
+          s1StatHosts.textContent = '\u2013';
+          s1StatHosts.className = 'stat-val k-val';
+        } else if (m === 'dos') {
           s1BtnDos.classList.add('active');
           s1BtnDdos.classList.remove('active');
           s1StatRate.textContent = '1.2 Gbps';
@@ -1358,6 +1542,7 @@
 
       s1BtnDos.addEventListener('click', () => setS1Mode('dos'));
       s1BtnDdos.addEventListener('click', () => setS1Mode('ddos'));
+      document.querySelector('.slide-view[data-slide="1"]').addEventListener('slideenter', () => setS1Mode('idle'));
 
       function renderSlide1(t) {
         const { ctx, w, h } = c1;
@@ -1368,18 +1553,22 @@
           s1State.autoTimer = t;
           setS1Mode(s1State.mode === 'dos' ? 'ddos' : 'dos');
         }
+        const isIdle = s1State.mode === 'idle';
 
         const S = getScale(w, h);
         const usableH = h - 56;
         const cy = usableH * 0.50;
         const isDdos = s1State.mode === 'ddos';
-        const targetLoad = isDdos ? 100 : 22;
+        const targetLoad = isDdos ? 100 : (isIdle ? 5 : 22);
         s1State.load += (targetLoad - s1State.load) * 0.08;
         const pct = Math.round(s1State.load);
 
         if (pct > 75) {
           s1StatLoad.textContent = pct + '% Overloaded';
           s1StatLoad.className = 'stat-val k-alert';
+        } else if (isIdle) {
+          s1StatLoad.textContent = pct + '% Idle';
+          s1StatLoad.className = 'stat-val k-ok';
         } else {
           s1StatLoad.textContent = pct + '% Normal';
           s1StatLoad.className = 'stat-val k-ok';
@@ -1390,7 +1579,9 @@
         const radius = Math.round(80 * S);
         const sources = [];
 
-        if (!isDdos) {
+        if (isIdle) {
+          // nothing attacks yet: only the server is shown
+        } else if (!isDdos) {
           const sx = w * 0.20;
           const sy = cy;
           sources.push({ x: sx + Math.round(68 * S), y: sy });
@@ -1429,7 +1620,7 @@
           }
         }
 
-        const spawnCount = isDdos ? 5 : 1;
+        const spawnCount = isIdle ? 0 : (isDdos ? 5 : 1);
         for (let k = 0; k < spawnCount; k++) {
           if (Math.random() < (isDdos ? 0.75 : 0.25)) {
             const src = sources[Math.floor(Math.random() * sources.length)];
