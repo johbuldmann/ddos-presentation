@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>DDoS Attacks &amp; Mechanics (Simple Edition)</title>
   <style>
     @font-face {
@@ -37,7 +37,7 @@
       font-weight: inherit;
     }
     .w-screen { width: 100vw; }
-    .h-screen { height: 100vh; }
+    .h-screen { height: 100vh; height: 100dvh; }
     .w-full { width: 100%; }
     .h-full { height: 100%; }
     .min-h-0 { min-height: 0; }
@@ -268,24 +268,33 @@
     .quiz-thumbs .ico-down { color: #fb7185; }
 
     .app-footer {
-      height: 96px;
-      padding: 0 32px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      background: #0b0d12;
+      position: fixed;
+      right: calc(2.5vw + env(safe-area-inset-right));
+      bottom: calc(2.5vh + env(safe-area-inset-bottom));
+      z-index: 50;
+      width: auto !important;
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px;
+      border-radius: 16px;
+      background: rgba(11, 13, 18, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(6px);
     }
+    .app-footer #dock-dots { display: none !important; }
     .touch-btn {
-      font-size: 22px;
-      min-width: 200px;
-      min-height: 68px;
-      padding: 12px 28px;
-      border-radius: 12px;
+      font-size: 17px;
+      min-width: 104px;
+      min-height: 52px;
+      padding: 8px 18px;
+      border-radius: 11px;
       background: #121620;
       border: 1px solid rgba(255, 255, 255, 0.12);
       touch-action: manipulation;
       user-select: none;
     }
     .touch-btn:active { background: #1f2636; }
-    .fs-btn { min-width: 0; font-size: 18px; }
+    .fs-btn { min-width: 0; font-size: 16px; }
     .dock-fixed { min-width: 180px; justify-content: flex-end; }
     .touch-next { color: #38bdf8; border-color: rgba(56, 189, 248, 0.4); }
 
@@ -315,7 +324,7 @@
       flex: 1;
       min-height: 0;
       width: 100%;
-      padding: 24px 32px 28px;
+      padding: 24px 32px calc(2.5vh + 84px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1527,7 +1536,7 @@
     <button type="button" id="fs-btn" class="nav-btn touch-btn fs-btn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg> Fullscreen</button>
     <div class="flex items-center gap-3">
       <button type="button" id="nav-prev" class="nav-btn touch-btn">&larr; Prev</button>
-      <span class="tabular-nums text-[18px] text-slate-200 font-medium px-4"><span id="slide-idx">00</span> / 13</span>
+      <span class="tabular-nums text-[16px] text-slate-200 font-medium px-2"><span id="slide-idx">00</span> / 13</span>
       <button type="button" id="nav-next" class="nav-btn touch-btn touch-next">Next &rarr;</button>
     </div>
     <div id="dock-dots" class="hidden md:flex items-center gap-1.5 dock-fixed"></div>
@@ -1616,6 +1625,20 @@
       }
 
       document.getElementById('nav-prev').addEventListener('click', () => goToSlide(currentSlide - 1));
+      (function () {
+        let sx = null, sy = null;
+        const stage = document.querySelector('.stage-main');
+        stage.addEventListener('touchstart', (e) => {
+          if (e.touches.length !== 1) { sx = null; return; }
+          sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+        }, { passive: true });
+        stage.addEventListener('touchend', (e) => {
+          if (sx === null) return;
+          const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+          sx = null;
+          if (Math.abs(dx) > 80 && Math.abs(dx) > 2 * Math.abs(dy)) goToSlide(currentSlide + (dx < 0 ? 1 : -1));
+        }, { passive: true });
+      })();
       document.getElementById('nav-next').addEventListener('click', () => goToSlide(currentSlide + 1));
 
       window.addEventListener('keydown', (e) => {
