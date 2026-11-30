@@ -269,7 +269,7 @@
 
     .app-footer {
       position: fixed;
-      right: calc(2.5vw + env(safe-area-inset-right));
+      left: calc(2.5vw + env(safe-area-inset-left));
       bottom: calc(2.5vh + env(safe-area-inset-bottom));
       z-index: 50;
       width: auto !important;
@@ -324,7 +324,7 @@
       flex: 1;
       min-height: 0;
       width: 100%;
-      padding: 24px 32px calc(2.5vh + 84px);
+      padding: 24px 32px 28px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -360,7 +360,7 @@
       justify-content: center;
       gap: 32px;
       height: 100%;
-      padding: 8px 0;
+      padding: 8px 0 calc(2.5vh + 84px);
     }
 
     .slide-kicker {
@@ -517,7 +517,7 @@
         overflow-y: auto;
       }
       .stage-main {
-        padding: 16px;
+        padding: 16px 16px 110px;
       }
       .slide-view {
         height: auto;
