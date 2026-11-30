@@ -259,6 +259,14 @@
     .quiz-why { font-size: clamp(1.1rem, 1.4vw, 1.45rem); color: #cbd5e1; line-height: 1.4; }
     @keyframes quiz-pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
+
+    .ico { display: inline-block; width: 1em; height: 1em; vertical-align: -0.14em; }
+    .quiz-thumbs { display: flex; align-items: center; gap: 18px; }
+    .quiz-thumbs span { font-size: 1.3rem; }
+    .quiz-thumbs .ico { width: 2.4rem; height: 2.4rem; }
+    .quiz-thumbs .ico-up { color: #34d399; }
+    .quiz-thumbs .ico-down { color: #fb7185; }
+
     .app-footer {
       height: 96px;
       padding: 0 32px;
@@ -673,7 +681,7 @@
           </div>
           <div>
             <span class="stat-label">Stop signal</span>
-            <span class="stat-val k-val">&#9995; "Stop!"</span>
+            <span class="stat-val k-val">"Stop!"</span>
           </div>
         </div>
       </div>
@@ -691,7 +699,7 @@
             <button type="button" class="subtle-chip game-chip" data-game="normal">1 &middot; Normal</button>
             <button type="button" class="subtle-chip chip-action game-chip" data-game="attack">2 &middot; Attack!</button>
             <button type="button" class="subtle-chip game-chip" data-game="customer">3 &middot; Customer</button>
-            <button type="button" class="subtle-chip game-chip" data-game="stop">&#9995; Stop</button>
+            <button type="button" class="subtle-chip game-chip" data-game="stop">Stop</button>
           </div>
         </div>
       </div>
@@ -718,10 +726,10 @@
           var chips = wrap.querySelectorAll('.game-chip');
           var TXT = {
             intro: ['Ready', ''],
-            normal: ['Ready', '7 &times; 8 = 56 &#10003;'],
+            normal: ['Ready', '7 &times; 8 = 56'],
             attack: ['Overloaded!', '&hellip;'],
             customer: ['Overloaded!', 'Error 503<br><span>Please try again later</span>'],
-            stop: ['Ready', '&#9995; Stop!']
+            stop: ['Ready', 'Stop!']
           };
           function set(state) {
             wrap.dataset.state = state;
@@ -1443,11 +1451,11 @@
         <div class="stat-panel grid-cols-3">
           <div>
             <span class="stat-label">True</span>
-            <span class="stat-val k-ok">&#128077; Thumbs up</span>
+            <span class="stat-val k-ok"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg> Thumbs up</span>
           </div>
           <div>
             <span class="stat-label">False</span>
-            <span class="stat-val k-alert">&#128078; Thumbs down</span>
+            <span class="stat-val k-alert"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg> Thumbs down</span>
           </div>
           <div>
             <span class="stat-label">Statements</span>
@@ -1461,7 +1469,7 @@
           <div class="quiz-stage">
             <span id="quiz-count" class="quiz-count"></span>
             <p id="quiz-q" class="quiz-q"></p>
-            <div class="quiz-thumbs" id="quiz-thumbs">&#128077; or &#128078; ?</div>
+            <div class="quiz-thumbs" id="quiz-thumbs"><svg class="ico ico-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg><span>or</span><svg class="ico ico-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></div>
             <div class="quiz-answer" id="quiz-answer">
               <span id="quiz-verdict" class="quiz-verdict"></span>
               <span id="quiz-why" class="quiz-why"></span>
@@ -1494,7 +1502,7 @@
             document.getElementById('quiz-count').textContent = 'Statement ' + (i + 1) + ' / ' + Q.length;
             document.getElementById('quiz-q').textContent = '“' + q[0] + '”';
             var v = document.getElementById('quiz-verdict');
-            v.innerHTML = q[1] ? '&#128077; TRUE' : '&#128078; FALSE';
+            v.innerHTML = q[1] ? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg> TRUE' : '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg> FALSE';
             v.className = 'quiz-verdict ' + (q[1] ? 'is-true' : 'is-false');
             document.getElementById('quiz-why').textContent = q[2];
             ans.classList.remove('shown'); thumbs.classList.remove('hidden');
@@ -1516,7 +1524,7 @@
   <!-- Bottom Bar (touch navigation for smartboard) -->
   <footer class="app-footer w-full flex items-center justify-between shrink-0 z-10">
     <button type="button" id="auto-indicator" style="display:none">Loop: Off</button>
-    <button type="button" id="fs-btn" class="nav-btn touch-btn fs-btn">&#x26F6; Fullscreen</button>
+    <button type="button" id="fs-btn" class="nav-btn touch-btn fs-btn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg> Fullscreen</button>
     <div class="flex items-center gap-3">
       <button type="button" id="nav-prev" class="nav-btn touch-btn">&larr; Prev</button>
       <span class="tabular-nums text-[18px] text-slate-200 font-medium px-4"><span id="slide-idx">00</span> / 13</span>
@@ -1529,7 +1537,7 @@
       var b = document.getElementById('fs-btn');
       var root = document.documentElement;
       function isFs() { return document.fullscreenElement || document.webkitFullscreenElement; }
-      function label() { b.innerHTML = isFs() ? '&#x2715; Exit fullscreen' : '&#x26F6; Fullscreen'; }
+      function label() { b.innerHTML = isFs() ? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg> Exit fullscreen' : '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg> Fullscreen'; }
       b.addEventListener('click', function () {
         if (isFs()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
         else { var r = root.requestFullscreen || root.webkitRequestFullscreen; if (r) { var p = r.call(root); if (p && p.catch) p.catch(function () {}); } }
