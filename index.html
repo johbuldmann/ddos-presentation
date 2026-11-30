@@ -282,6 +282,20 @@
     .touch-btn.zoom-btn { min-width: 46px; padding: 8px 10px; font-size: 20px; }
     .touch-btn.zoom-val { min-width: 64px; font-size: 14px; color: #94a3b8; }
 
+
+    .nav-main { display: flex; align-items: center; gap: 8px; }
+    .tools { position: relative; padding-left: 8px; margin-left: 2px; border-left: 1px solid rgba(255, 255, 255, 0.08); }
+    .touch-btn.tools-btn { min-width: 52px; padding: 8px 12px; color: #94a3b8; background: transparent; border-color: transparent; font-size: 22px; }
+    .tools.open .tools-btn { color: #f1f5f9; background: #1a1f2c; border-color: rgba(255, 255, 255, 0.12); }
+    .tools-pop {
+      position: absolute; left: 0; bottom: calc(100% + 18px);
+      display: none; align-items: center; gap: 8px; padding: 8px; white-space: nowrap;
+      border-radius: 14px; background: rgba(11, 13, 18, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.10); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
+    .tools.open .tools-pop { display: flex; }
+    .tools-pop .zoom-group { border-right: none; }
+
     .app-footer {
       position: fixed;
       left: calc(2.5vw + env(safe-area-inset-left));
@@ -1550,11 +1564,21 @@
   <!-- Bottom Bar (touch navigation for smartboard) -->
   <footer class="app-footer w-full flex items-center justify-between shrink-0 z-10">
     <button type="button" id="auto-indicator" style="display:none">Loop: Off</button>
-    <button type="button" id="fs-btn" class="nav-btn touch-btn fs-btn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg> Fullscreen</button>
-    <div class="zoom-group" role="group" aria-label="Zoom">
-      <button type="button" id="zoom-out" class="nav-btn touch-btn zoom-btn" aria-label="Zoom out">&minus;</button>
-      <button type="button" id="zoom-reset" class="nav-btn touch-btn zoom-btn zoom-val" aria-label="Reset zoom">100%</button>
-      <button type="button" id="zoom-in" class="nav-btn touch-btn zoom-btn" aria-label="Zoom in">+</button>
+    <div class="nav-main">
+      <button type="button" id="nav-prev" class="nav-btn touch-btn">&larr; Prev</button>
+      <span class="tabular-nums text-[16px] text-slate-200 font-medium px-2"><span id="slide-idx">00</span> / 13</span>
+      <button type="button" id="nav-next" class="nav-btn touch-btn touch-next">Next &rarr;</button>
+    </div>
+    <div class="tools" id="tools">
+      <button type="button" id="tools-btn" class="nav-btn touch-btn tools-btn" aria-label="Display options" aria-expanded="false" title="Fullscreen &amp; zoom"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></button>
+      <div class="tools-pop" id="tools-pop">
+        <button type="button" id="fs-btn" class="nav-btn touch-btn fs-btn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg> Fullscreen</button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-out" class="nav-btn touch-btn zoom-btn" aria-label="Zoom out">&minus;</button>
+          <button type="button" id="zoom-reset" class="nav-btn touch-btn zoom-btn zoom-val" aria-label="Reset zoom">100%</button>
+          <button type="button" id="zoom-in" class="nav-btn touch-btn zoom-btn" aria-label="Zoom in">+</button>
+        </div>
+      </div>
     </div>
     <script>
       (function () {
@@ -1575,11 +1599,16 @@
         apply();
       })();
     </script>
-    <div class="flex items-center gap-3">
-      <button type="button" id="nav-prev" class="nav-btn touch-btn">&larr; Prev</button>
-      <span class="tabular-nums text-[16px] text-slate-200 font-medium px-2"><span id="slide-idx">00</span> / 13</span>
-      <button type="button" id="nav-next" class="nav-btn touch-btn touch-next">Next &rarr;</button>
-    </div>
+    <script>
+      (function () {
+        var tools = document.getElementById('tools');
+        var btn = document.getElementById('tools-btn');
+        function setOpen(on) { tools.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+        btn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!tools.classList.contains('open')); });
+        document.addEventListener('pointerdown', function (e) { if (!tools.contains(e.target)) setOpen(false); });
+        document.getElementById('fs-btn').addEventListener('click', function () { setOpen(false); });
+      })();
+    </script>
     <div id="dock-dots" class="hidden md:flex items-center gap-1.5 dock-fixed"></div>
   </footer>
   <script>
